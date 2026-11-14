@@ -1,6 +1,8 @@
 # Using this to deploy instead of Vercel's GitHub integration because the
 # actual integration requires a paid Vercel account.
 
+# test comment for VM deployment
+
 name: Vercel Production Deployment
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
