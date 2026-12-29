@@ -4,18 +4,17 @@ import { notFound } from "next/navigation";
 import { ROSTERS, YEARS } from "@/data/rosters";
 
 interface ProjectShowcasePageProps {
-  params: {
-    project?: string;
-  };
+  params: Promise<{
+    project: string;
+  }>;
 }
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ project: slug }));
 }
 
-export default function ProjectShowcasePage(props: ProjectShowcasePageProps) {
-  const { project } = props.params;
-  if (!project) return notFound();
+export default async function ProjectShowcasePage(props: ProjectShowcasePageProps) {
+  const { project } = await props.params;
 
   const projectData = getProjectPageData(project);
   if (!projectData) return notFound();

@@ -23,9 +23,11 @@ function AboutDropdown() {
   const ref = useRef<HTMLDivElement>(null);
 
   // Close when navigating
-  useEffect(() => {
+  const [lastLocation, setLastLocation] = useState(location);
+  if (location !== lastLocation) {
+    setLastLocation(location);
     setMobileOpen(false);
-  }, [location]);
+  }
 
   // Close on click outside
   useEffect(() => {
