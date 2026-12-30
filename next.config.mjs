@@ -8,10 +8,8 @@ const nextConfig = {
       },
     ],
   },
-  experimental: {
-    outputFileTracingExcludes: {
-      "*": ["./public/projects/**/*"],
-    },
+  outputFileTracingExcludes: {
+    "*": ["./public/projects/**/*"],
   },
 };
 
